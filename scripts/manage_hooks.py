@@ -5,6 +5,7 @@ from pathlib import Path
 from manage_lib.build_helpers import (
     configure_native_project,
     copy_file_to,
+    doctor_native_project,
     find_built_artifact,
     get_project_install_dir,
     install_distro_project,
@@ -19,6 +20,10 @@ TARGETS = [
         "include_dirs": ["include", "meta"],
     }
 ]
+
+
+def do_doctor(context, proj, proj_dir: Path) -> None:
+    doctor_native_project(context, proj)
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:
