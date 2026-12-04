@@ -1,6 +1,6 @@
 #pragma once
 /*
- * ASS (Advanced Streaming Software) - Application Metadata Definitions
+ * ASS (Advanced Streaming Software) - Shared Application Metadata Definitions
  * This file is part of ASS.
  *
  * ASS is free software: you can redistribute it and/or modify it under the terms of the Affero GNU
@@ -14,7 +14,7 @@
  * You should have received a copy of the Affero GNU General Public License along with ASS.
  * If not, see <https://www.gnu.org/licenses/>
  *
- * Copyright 2026 ludolpif <ludolpif@gmail.com>
+ * Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
  */
 
 /*
