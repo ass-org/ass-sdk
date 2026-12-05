@@ -11,12 +11,39 @@ if host_machine.system() != 'linux'
 endif
 
 sdk_inc = include_directories('include', 'meta')
+sdk_lib_dir = get_option('libdir') / 'ass' / 'sdk'
 
-install_headers('include/ass_sdk.h', 'include/ass_metadata.h', subdir: 'ass')
+install_headers(
+  'include/ass_sdk.h',
+  'include/ass_metadata.h',
+  'include/ass_export.h',
+  'include/ass_log.h',
+  'include/ass_i18n.h',
+  subdir: 'ass',
+)
 
 static_library(
   'ass-sdk',
   ['src/sdk_version.c'],
   include_directories: sdk_inc,
   install: true,
+  install_dir: sdk_lib_dir,
+)
+
+shared_library(
+  'ass-engine',
+  ['src/ass_engine_stub.c'],
+  include_directories: sdk_inc,
+  gnu_symbol_visibility: 'hidden',
+  install: true,
+  install_dir: sdk_lib_dir,
+)
+
+shared_library(
+  'ass-ui',
+  ['src/ass_ui_stub.c'],
+  include_directories: sdk_inc,
+  gnu_symbol_visibility: 'hidden',
+  install: true,
+  install_dir: sdk_lib_dir,
 )

@@ -17,11 +17,32 @@
  * Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
  */
 
+#include <stdint.h>
+#include "ass_export.h"
+#include "ass_i18n.h"
+
+#ifndef ASS_SDK_NO_SDL
+#include <SDL3/SDL.h>
+#include "ass_log.h"
+#endif
+
 #define ASS_SDK_API_VERSION 1
+
+#define ASS_MOD_SUCCESS 0u
+#define ASS_MOD_FAILURE 1u
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* temporary fake minimal FLECS type forward declaration, third-party sources aren't landed yet */
+#ifndef FLECS_H
+typedef struct ecs_world_t ecs_world_t;
+typedef uint64_t ecs_entity_t;
+#endif
+
+typedef uint32_t (*ass_mod_init_fn)(ecs_world_t* world, ecs_entity_t mod_entity, const char* mod_dir);
+typedef void (*ass_mod_shutdown_fn)(ecs_world_t* world);
 
 const char* ass_sdk_version(void);
 

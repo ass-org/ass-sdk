@@ -1,5 +1,5 @@
 /*
- * ASS (Advanced Streaming Software) - SDK stub implementation
+ * ASS (Advanced Streaming Software) - SDK version helper
  * This file is part of ASS.
  *
  * ASS is free software: you can redistribute it and/or modify it under the terms of the Affero GNU
@@ -16,6 +16,7 @@
  * Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
  */
 
+#define ASS_SDK_NO_SDL 1
 #include "ass_sdk.h"
 #include "version.h"
 
