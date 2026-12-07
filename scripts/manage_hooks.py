@@ -30,12 +30,6 @@ from manage_lib.build_helpers import (
 
 TARGETS = [
     {
-        "name": "ass-sdk",
-        "kind": "static_lib",
-        "sources": ["src/sdk_version.c"],
-        "include_dirs": ["include", "meta"],
-    },
-    {
         "name": "ass-engine",
         "kind": "shared_lib",
         "sources": ["src/ass_engine_stub.c"],
@@ -76,10 +70,6 @@ def do_install(context, proj, proj_dir: Path) -> None:
     shutil.copytree(proj_dir / "include", inc_dst)
 
     lib_dst = inst_dir / "lib"
-    lib_src = find_built_artifact(context, proj_dir, "ass-sdk", kind="static_lib")
-    if lib_src.is_file():
-        copy_file_to(lib_src, lib_dst)
-
     out_dir = build_output_dir(context, proj_dir)
     for stub_name in ("ass-engine", "ass-ui"):
         if context.host.sys_platform == "win32":

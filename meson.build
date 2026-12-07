@@ -37,14 +37,6 @@ install_headers(
   subdir: 'ass',
 )
 
-static_library(
-  'ass-sdk',
-  ['src/sdk_version.c'],
-  include_directories: sdk_inc,
-  install: true,
-  install_dir: sdk_lib_dir,
-)
-
 shared_library(
   'ass-engine',
   ['src/ass_engine_stub.c'],
