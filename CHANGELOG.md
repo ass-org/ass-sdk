@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## v0.5.4
+
+- feat(build): follow `ass/scripts/manage_lib` file tree
+- fix(stub): finish to drop `ass_sdk_lib`
+- Add .clang-format
+- feat(build): drop `ass_sdk_lib` (headers only)
+
+## v0.5.3
+
+- Add missing license headers
+- feat(build): rework ./manage.py command-line interface
+
+## v0.5.2
+
+- feat(build): configure+make is now "build", prepare for remaining real-app needs
+
+## v0.5.1
+- fix(build): use softprops/action-gh-release@v3 instead of gh
+- feat(build): Using system SDL3 on (`profile == "distro" or sys_platform == "steamrt"`)
+- fix(build): gh release git dir, use .tar.xz to preserve symlinks, fine grained doctor action
+- fix(build): prevent upload-artifact to nest zips and keep gh release happy
+- fix(build): prevent upload-artifact to nest zips and keep gh release happy
+- feat(build) Minimal import to get build-system running
+- feat(app): SDL3 Hello World with meson build files and scripts for linux only
+
 ## v0.5.0
 
 First compilable thing, mostly advancd Hello World.
