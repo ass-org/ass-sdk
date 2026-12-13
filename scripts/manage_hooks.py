@@ -17,7 +17,7 @@
 import shutil
 from pathlib import Path
 
-from manage_lib.build_helpers import (
+from manage_lib.builders.build_helpers import (
     build_output_dir,
     configure_native_project,
     copy_file_to,
