@@ -44,8 +44,6 @@ typedef uint64_t ecs_entity_t;
 typedef uint32_t (*ass_mod_init_fn)(ecs_world_t* world, ecs_entity_t mod_entity, const char* mod_dir);
 typedef void (*ass_mod_shutdown_fn)(ecs_world_t* world);
 
-const char* ass_sdk_version(void);
-
 #ifdef __cplusplus
 }
 #endif
