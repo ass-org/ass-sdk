@@ -31,7 +31,7 @@
 #define ASS_APP_IDENTIFIER      "org.ass-project.app"
 #define ASS_APP_CREATOR         "ASS Project"
 #define ASS_APP_COPYRIGHT       "Copyright (C) 2026 ASS Project"
-#define ASS_APP_URL             "https://github.com/ass-project/ass"
+#define ASS_APP_URL             "https://ass-project.org"
 #define ASS_APP_TYPE            "mediaplayer"
 #define ASS_APP_DESCRIPTION     "Live Streaming & Compositing Software"
 #define ASS_LICENSE_NAME_STR    "AGPL-3.0"

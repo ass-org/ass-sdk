@@ -17,7 +17,7 @@
  */
 
 #define ASS_ENGINE_BUILD 1
-#include "ass_export.h"
+#include "ass/ass_export.h"
 
 /* Matches SDL_LogPriority (C enum -> int) without requiring SDL3 headers in ass-sdk */
 ASS_ENGINE_API int g_ass_log_priority = 3;

@@ -29,11 +29,11 @@ sdk_inc = include_directories('include', 'meta')
 sdk_lib_dir = get_option('libdir') / 'ass' / 'sdk'
 
 install_headers(
-  'include/ass_sdk.h',
-  'include/ass_metadata.h',
-  'include/ass_export.h',
-  'include/ass_log.h',
-  'include/ass_i18n.h',
+  'include/ass/ass_sdk.h',
+  'include/ass/ass_metadata.h',
+  'include/ass/ass_export.h',
+  'include/ass/ass_log.h',
+  'include/ass/ass_i18n.h',
   subdir: 'ass',
 )
 
