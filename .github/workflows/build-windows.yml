@@ -41,22 +41,27 @@ jobs:
       - name: doctor
         working-directory: ass
         shell: bash
-        run: python3 ./manage.py doctor "$PROJECT" --dist=portable --skip-build-checks
+        run: python3 ./manage.py doctor "$PROJECT" --skip-build-checks
 
       - name: setup
         working-directory: ass
         shell: bash
-        run: python3 ./manage.py setup "$PROJECT" --dist=portable
+        run: python3 ./manage.py setup "$PROJECT"
+
+      - name: version
+        working-directory: ass
+        shell: bash
+        run: python3 ./manage.py version "$PROJECT"
 
       - name: build
         working-directory: ass
         shell: bash
-        run: python3 ./manage.py build "$PROJECT" --dist=portable
+        run: python3 ./manage.py build "$PROJECT"
 
       - name: install
         working-directory: ass
         shell: bash
-        run: python3 ./manage.py install "$PROJECT" --dist=portable
+        run: python3 ./manage.py install "$PROJECT"
 
       - name: bundle
         working-directory: ass
@@ -64,7 +69,7 @@ jobs:
         run: |
           FMT_ARGS="--format dir"
           if [ "${{ github.ref_type }}" = "tag" ]; then FMT_ARGS=""; fi
-          python3 ./manage.py bundle "$PROJECT" --dist=portable $FMT_ARGS | grep "^ARTIFACT=" >> "$GITHUB_ENV"
+          python3 ./manage.py bundle "$PROJECT" $FMT_ARGS | grep "^ARTIFACT=" >> "$GITHUB_ENV"
 
       - name: upload artifact
         uses: actions/upload-artifact@v7
