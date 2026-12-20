@@ -1,0 +1,18 @@
+# Shared declarative build targets for ass-sdk.
+# Consumed by scripts/manage_hooks.py (macOS / Windows) via load_targets().
+
+[common]
+include_dirs = [
+    "include",
+    "meta",
+]
+
+[targets.ass-engine]
+name = "ass-engine"
+kind = "shared_lib"
+sources = ["src/ass_engine_stub.c"]
+
+[targets.ass-ui]
+name = "ass-ui"
+kind = "shared_lib"
+sources = ["src/ass_ui_stub.c"]

@@ -14,6 +14,7 @@
 #
 # Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
 
+# NOTE: Meson is used for Linux builds; meta/targets.toml is the single source of truth across all OSes.
 project(
   'ass-sdk',
   ['c'],
@@ -23,6 +24,17 @@ project(
 
 if host_machine.system() != 'linux'
   error('Meson build is supported exclusively on Linux.')
+endif
+
+fs = import('fs')
+_targets_reader = '../ass/scripts/read_targets_toml.py'
+_toml_inline = 'import sys, tomllib; t=tomllib.load(open(sys.argv[1],"rb"))["targets"][sys.argv[2]]; print("\\n".join(t.get("sources",[])+t.get("linux_sources",[])))'
+if fs.is_file(_targets_reader)
+  ass_engine_sources = files(run_command('python3', _targets_reader, 'meta/targets.toml', 'ass-engine', 'linux', check: true).stdout().strip().split('\n'))
+  ass_ui_sources = files(run_command('python3', _targets_reader, 'meta/targets.toml', 'ass-ui', 'linux', check: true).stdout().strip().split('\n'))
+else
+  ass_engine_sources = files(run_command('python3', '-c', _toml_inline, 'meta/targets.toml', 'ass-engine', check: true).stdout().strip().split('\n'))
+  ass_ui_sources = files(run_command('python3', '-c', _toml_inline, 'meta/targets.toml', 'ass-ui', check: true).stdout().strip().split('\n'))
 endif
 
 sdk_inc = include_directories('include', 'meta')
@@ -39,7 +51,7 @@ install_headers(
 
 shared_library(
   'ass-engine',
-  ['src/ass_engine_stub.c'],
+  ass_engine_sources,
   include_directories: sdk_inc,
   gnu_symbol_visibility: 'hidden',
   install: true,
@@ -48,7 +60,7 @@ shared_library(
 
 shared_library(
   'ass-ui',
-  ['src/ass_ui_stub.c'],
+  ass_ui_sources,
   include_directories: sdk_inc,
   gnu_symbol_visibility: 'hidden',
   install: true,

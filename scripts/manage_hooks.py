@@ -1,4 +1,3 @@
-# ASS SDK - manage.py per-project hooks
 # This file is part of ASS.
 #
 # ASS is free software: you can redistribute it and/or modify it under the terms of the Affero GNU
@@ -14,6 +13,7 @@
 #
 # Copyright 2026 ludolpif <ludolpif@ass-project.org> and ASS contributors.
 
+# ASS SDK - manage.py per-project hooks
 import shutil
 from pathlib import Path
 
@@ -25,27 +25,9 @@ from manage_lib.builders.build_helpers import (
     find_built_artifact,
     get_project_install_dir,
     install_distro_project,
+    load_targets,
     make_native_project,
 )
-
-TARGETS = [
-    {
-        "name": "ass-engine",
-        "kind": "shared_lib",
-        "sources": ["src/ass_engine_stub.c"],
-        "include_dirs": ["include", "meta"],
-        "defines": ["ASS_ENGINE_BUILD=1"],
-        "visibility_hidden": True,
-    },
-    {
-        "name": "ass-ui",
-        "kind": "shared_lib",
-        "sources": ["src/ass_ui_stub.c"],
-        "include_dirs": ["include", "meta"],
-        "defines": ["ASS_UI_BUILD=1"],
-        "visibility_hidden": True,
-    },
-]
 
 
 def do_doctor(context, proj, proj_dir: Path) -> None:
@@ -53,7 +35,13 @@ def do_doctor(context, proj, proj_dir: Path) -> None:
 
 
 def do_configure(context, proj, proj_dir: Path) -> None:
-    configure_native_project(context, proj, proj_dir, TARGETS)
+    plat = context.host.sys_platform
+    targets = load_targets(proj_dir, plat) if plat in ("darwin", "win32") else []
+    configure_native_project(context, proj, proj_dir, targets)
+    meta_ver = proj_dir / "meta" / "version.h"
+    sdk_ver_dir = proj_dir / "include" / "ass"
+    if meta_ver.is_file() and sdk_ver_dir.is_dir():
+        copy_file_to(meta_ver, sdk_ver_dir)
 
 
 def do_make(context, proj, proj_dir: Path) -> None:
@@ -68,6 +56,9 @@ def do_install(context, proj, proj_dir: Path) -> None:
     if inc_dst.exists():
         shutil.rmtree(inc_dst)
     shutil.copytree(proj_dir / "include", inc_dst)
+    meta_ver = proj_dir / "meta" / "version.h"
+    if meta_ver.is_file():
+        copy_file_to(meta_ver, inc_dst / "ass")
 
     lib_dst = inst_dir / "lib"
     out_dir = build_output_dir(context, proj_dir)
