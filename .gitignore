@@ -6,7 +6,6 @@
 /build-win/.vs/
 /docs/api/
 /meta/version.h
-/include/ass/version.h
 /VERSION
 __pycache__
 *.swp

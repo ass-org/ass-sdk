@@ -38,10 +38,6 @@ def do_configure(context, proj, proj_dir: Path) -> None:
     plat = context.host.sys_platform
     targets = load_targets(proj_dir, plat) if plat in ("darwin", "win32") else []
     configure_native_project(context, proj, proj_dir, targets)
-    meta_ver = proj_dir / "meta" / "version.h"
-    sdk_ver_dir = proj_dir / "include" / "ass"
-    if meta_ver.is_file() and sdk_ver_dir.is_dir():
-        copy_file_to(meta_ver, sdk_ver_dir)
 
 
 def do_make(context, proj, proj_dir: Path) -> None:
@@ -56,9 +52,6 @@ def do_install(context, proj, proj_dir: Path) -> None:
     if inc_dst.exists():
         shutil.rmtree(inc_dst)
     shutil.copytree(proj_dir / "include", inc_dst)
-    meta_ver = proj_dir / "meta" / "version.h"
-    if meta_ver.is_file():
-        copy_file_to(meta_ver, inc_dst / "ass")
 
     lib_dst = inst_dir / "lib"
     out_dir = build_output_dir(context, proj_dir)
