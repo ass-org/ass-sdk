@@ -27,15 +27,9 @@ if host_machine.system() != 'linux'
 endif
 
 fs = import('fs')
-_targets_reader = '../ass/scripts/read_targets_toml.py'
-_toml_inline = 'import sys, tomllib; t=tomllib.load(open(sys.argv[1],"rb"))["targets"][sys.argv[2]]; print("\\n".join(t.get("sources",[])+t.get("linux_sources",[])))'
-if fs.is_file(_targets_reader)
-  ass_engine_sources = files(run_command('python3', _targets_reader, 'meta/targets.toml', 'ass-engine', 'linux', check: true).stdout().strip().split('\n'))
-  ass_ui_sources = files(run_command('python3', _targets_reader, 'meta/targets.toml', 'ass-ui', 'linux', check: true).stdout().strip().split('\n'))
-else
-  ass_engine_sources = files(run_command('python3', '-c', _toml_inline, 'meta/targets.toml', 'ass-engine', check: true).stdout().strip().split('\n'))
-  ass_ui_sources = files(run_command('python3', '-c', _toml_inline, 'meta/targets.toml', 'ass-ui', check: true).stdout().strip().split('\n'))
-endif
+_manage_py = '../ass/manage.py'
+ass_engine_sources = files(run_command('python3', _manage_py, 'targets', 'meta/targets.toml', 'ass-engine', 'linux', check: true).stdout().strip().split('\n'))
+ass_ui_sources = files(run_command('python3', _manage_py, 'targets', 'meta/targets.toml', 'ass-ui', 'linux', check: true).stdout().strip().split('\n'))
 
 sdk_inc = include_directories('include', 'meta')
 sdk_lib_dir = get_option('libdir') / 'ass' / 'sdk'
