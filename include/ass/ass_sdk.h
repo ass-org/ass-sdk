@@ -20,13 +20,12 @@
 #include <stdint.h>
 #include "ass_export.h"
 #include "ass_i18n.h"
+#include "ass_version.h"
 
 #ifndef ASS_SDK_NO_SDL
 #include <SDL3/SDL.h>
 #include "ass_log.h"
 #endif
-
-#define ASS_SDK_API_VERSION 1
 
 #define ASS_MOD_SUCCESS 0u
 #define ASS_MOD_FAILURE 1u
@@ -41,6 +40,8 @@ typedef struct ecs_world_t ecs_world_t;
 typedef uint64_t ecs_entity_t;
 #endif
 
+typedef uint32_t (*ass_mod_get_version_fn)(void);
+typedef uint32_t (*ass_mod_get_abi_version_fn)(void);
 typedef uint32_t (*ass_mod_init_fn)(ecs_world_t* world, ecs_entity_t mod_entity, const char* mod_dir);
 typedef void (*ass_mod_shutdown_fn)(ecs_world_t* world);
 

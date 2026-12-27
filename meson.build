@@ -40,6 +40,7 @@ install_headers(
   'include/ass/ass_export.h',
   'include/ass/ass_log.h',
   'include/ass/ass_i18n.h',
+  'include/ass/ass_version.h',
   subdir: 'ass',
 )
 
